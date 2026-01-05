@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Visa Tracker | Vize Randevu Takip</title>
+    <meta name="description"
+        content="Topluluk tabanlı vize randevu takip sistemi. ABD, İngiltere, Almanya ve daha fazlası için en yakın randevu tarihlerini görün.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="container navbar-content">
+            <div class="logo">
+                <span class="logo-icon">🌍</span>
+                <span class="logo-text">Visa<span class="accent">Tracker</span></span>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn-ghost" id="notificationSettingsBtn" title="Bildirim Ayarları">
+                    <span class="btn-icon">🔔</span>
+                    <span class="btn-text-mobile">Bildirimler</span>
+                </button>
+                <button class="btn btn-primary" id="addAppointmentBtn">
+                    <span class="btn-icon">+</span>
+                    Randevu Ekle
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="hero">
+        <div class="container">
+            <h1 class="hero-title">Vize Randevu <span class="gradient-text">Takip Sistemi</span></h1>
+            <p class="hero-subtitle">Topluluk tarafından paylaşılan en güncel vize randevu tarihlerini görüntüleyin</p>
+        </div>
+    </header>
+
+    <!-- Stats Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon">📊</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalAppointments">0</span>
+                        <span class="stat-label">Toplam Randevu</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🗓️</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="nearestDate">-</span>
+                        <span class="stat-label">En Yakın Tarih</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">🌍</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="totalCountries">0</span>
+                        <span class="stat-label">Ülke Sayısı</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">⏰</div>
+                    <div class="stat-info">
+                        <span class="stat-value" id="lastUpdate">-</span>
+                        <span class="stat-label">Son Güncelleme</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Filters -->
+            <div class="filters-section">
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label for="countryFilter">Ülke</label>
+                        <select id="countryFilter" class="filter-select">
+                            <option value="">Tümü</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="visaTypeFilter">Vize Tipi</label>
+                        <select id="visaTypeFilter" class="filter-select">
+                            <option value="">Tümü</option>
+                            <option value="tourist">Turist (B1/B2)</option>
+                            <option value="student">Öğrenci (F1)</option>
+                            <option value="business">İş (B1)</option>
+                            <option value="transit">Transit</option>
+                            <option value="family">Aile Birleşimi</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label for="sortBy">Sıralama</label>
+                        <select id="sortBy" class="filter-select">
+                            <option value="date-asc">En Yakın Önce</option>
+                            <option value="date-desc">En Uzak Önce</option>
+                            <option value="added-desc">Son Eklenen</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Appointments List -->
+            <div class="appointments-section">
+                <div class="section-header">
+                    <h2>Mevcut Randevular</h2>
+                    <span class="badge" id="filteredCount">0 randevu</span>
+                </div>
+                <div class="appointments-grid" id="appointmentsList">
+                    <!-- Appointments will be rendered here -->
+                </div>
+                <div class="empty-state" id="emptyState" style="display: none;">
+                    <div class="empty-icon">📭</div>
+                    <h3>Randevu Bulunamadı</h3>
+                    <p>Seçili filtrelere uygun randevu bulunmuyor.</p>
+                </div>
+            </div>
+
+            <!-- Community Links Section -->
+            <div class="community-section">
+                <div class="section-header">
+                    <h2>📱 Topluluk Linkleri</h2>
+                    <span class="badge">Telegram & WhatsApp</span>
+                </div>
+                <div class="community-tabs">
+                    <button class="tab-btn active" data-tab="telegram">📲 Telegram</button>
+                    <button class="tab-btn" data-tab="whatsapp">💬 WhatsApp</button>
+                </div>
+                <div class="community-grid" id="telegramLinks">
+                    <!-- Generated by JS -->
+                </div>
+                <div class="community-grid" id="whatsappLinks" style="display: none;">
+                    <!-- Generated by JS -->
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Add Appointment Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <div class="modal-header">
+                <h2>Yeni Randevu Ekle</h2>
+                <button class="modal-close" id="modalClose">&times;</button>
+            </div>
+            <form id="appointmentForm" class="modal-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="country">Ülke *</label>
+                        <select id="country" required class="form-input">
+                            <option value="">Seçiniz</option>
+                            <option value="usa">🇺🇸 ABD</option>
+                            <option value="uk">🇬🇧 İngiltere</option>
+                            <option value="germany">🇩🇪 Almanya</option>
+                            <option value="france">🇫🇷 Fransa</option>
+                            <option value="spain">🇪🇸 İspanya</option>
+                            <option value="italy">🇮🇹 İtalya</option>
+                            <option value="greece">🇬🇷 Yunanistan</option>
+                            <option value="canada">🇨🇦 Kanada</option>
+                            <option value="australia">🇦🇺 Avustralya</option>
+                            <option value="schengen">🇪🇺 Schengen</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="city">Şehir *</label>
+                        <select id="city" required class="form-input">
+                            <option value="">Önce ülke seçin</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="appointmentDate">Randevu Tarihi *</label>
+                        <input type="date" id="appointmentDate" required class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="visaType">Vize Tipi *</label>
+                        <select id="visaType" required class="form-input">
+                            <option value="">Seçiniz</option>
+                            <option value="tourist">Turist (B1/B2)</option>
+                            <option value="student">Öğrenci (F1)</option>
+                            <option value="business">İş (B1)</option>
+                            <option value="transit">Transit</option>
+                            <option value="family">Aile Birleşimi</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="source">Kaynak (Opsiyonel)</label>
+                    <input type="text" id="source" class="form-input" placeholder="ör: ustraveldocs.com">
+                </div>
+                <div class="form-group">
+                    <label for="notes">Notlar (Opsiyonel)</label>
+                    <textarea id="notes" class="form-input" rows="2" placeholder="Ek bilgi..."></textarea>
+                </div>
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="cancelBtn">İptal</button>
+                    <button type="submit" class="btn btn-primary">Randevu Ekle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Notification Settings Modal -->
+    <div class="modal-overlay" id="notificationModalOverlay">
+        <div class="modal notification-modal">
+            <div class="modal-header">
+                <h2>🔔 Bildirim Ayarları</h2>
+                <button class="modal-close" id="notificationModalClose">&times;</button>
+            </div>
+            <div class="modal-form">
+                <div class="notification-status" id="notificationStatus">
+                    <span class="status-icon">📧</span>
+                    <span class="status-text">Bildirimler kapalı</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="notificationEmail">E-posta Adresi *</label>
+                    <input type="email" id="notificationEmail" class="form-input" placeholder="ornek@email.com"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label>Bildirim Al</label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="notifyNewSlots" checked>
+                            <span class="checkbox-label">Yeni randevu slotu eklendiğinde</span>
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" id="notifyNearDates" checked>
+                            <span class="checkbox-label">Yakın tarihli randevu bulunduğunda</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="notifyDaysThreshold">Minimum Gün (Yakın Tarih)</label>
+                    <select id="notifyDaysThreshold" class="form-input">
+                        <option value="7">7 gün içinde</option>
+                        <option value="14">14 gün içinde</option>
+                        <option value="30" selected>30 gün içinde</option>
+                        <option value="60">60 gün içinde</option>
+                        <option value="90">90 gün içinde</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Hangi Ülkeler İçin Bildirim Al?</label>
+                    <div class="country-checkboxes" id="countryCheckboxes">
+                        <!-- Generated by JS -->
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>EmailJS Ayarları (Opsiyonel)</label>
+                    <p class="help-text">Gerçek e-posta göndermek için <a href="https://www.emailjs.com/"
+                            target="_blank">EmailJS</a> hesabı gerekli. Boş bırakılırsa demo modunda çalışır.</p>
+                    <input type="text" id="emailjsServiceId" class="form-input" placeholder="Service ID">
+                    <input type="text" id="emailjsTemplateId" class="form-input" placeholder="Template ID"
+                        style="margin-top: 8px;">
+                    <input type="text" id="emailjsPublicKey" class="form-input" placeholder="Public Key"
+                        style="margin-top: 8px;">
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-secondary" id="testNotificationBtn">
+                        📤 Test Gönder
+                    </button>
+                    <button type="button" class="btn btn-primary" id="saveNotificationBtn">
+                        💾 Kaydet
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p>© 2026 VisaTracker - Topluluk tabanlı vize randevu takip sistemi</p>
+            <p class="disclaimer">⚠️ Bu veriler topluluk tarafından paylaşılmaktadır. Resmi kaynaklardan doğrulama
+                yapınız.</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
